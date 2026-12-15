@@ -1,0 +1,51 @@
+# Hometube as a sandboxed system service, running as an ordinary user (never root).
+# Before installing, replace YOUR_USER with the account that owns the app folder and
+# /srv/hometube with where you put it (outside /home: the sandbox hides home folders).
+# The README has a one-line command that does both:
+#   sed -e "s|YOUR_USER|$USER|g" -e "s|/srv/hometube|$PWD|g" hometube.service \
+#     | sudo tee /etc/systemd/system/hometube.service >/dev/null
+#   sudo systemctl daemon-reload && sudo systemctl enable --now hometube
+#   journalctl -u hometube -f          # logs
+# Remote access is `tailscale serve` in front of it; see README.md.
+[Unit]
+Description=Hometube (single-account video server, localhost only)
+Wants=network-online.target
+After=network-online.target
+RequiresMountsFor=/srv/hometube
+
+[Service]
+Type=simple
+User=YOUR_USER
+Group=YOUR_USER
+WorkingDirectory=/srv/hometube
+ExecStart=/usr/bin/python3 /srv/hometube/server.py
+Environment=HOST=127.0.0.1 PORT=8080
+# yt-dlp / deno caches live with the app, so the home directory can be hidden
+Environment=XDG_CACHE_HOME=/srv/hometube/data/cache
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+# Sandbox: it can only write its own folder, and gains no privileges.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ReadWritePaths=/srv/hometube
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

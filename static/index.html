@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0d0f">
+  <!-- opened from the Home Screen: full screen, drawn under a see-through status bar -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Hometube">
+  <title>Hometube</title>
+  <link rel="icon" href="/static/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/music.css">
+  <link rel="stylesheet" href="/static/fonts.css">
+  <script src="/static/theme.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="tb-left">
+      <button class="icon-btn" id="menuBtn" aria-label="Menu"></button>
+      <a href="#/" class="logo" aria-label="Hometube home">
+        <img src="/static/logo.svg" alt="" width="30" height="30">
+        <span>Hometube</span>
+      </a>
+    </div>
+    <form class="search" id="searchForm" autocomplete="off" role="search">
+      <button type="button" class="icon-btn search-back" id="searchBack" aria-label="Back"></button>
+      <div class="search-box">
+        <span class="search-ico"></span>
+        <input id="searchInput" type="search" placeholder="Search, or paste a YouTube link" aria-label="Search">
+        <button type="button" class="search-clear" id="searchClear" aria-label="Clear"></button>
+        <ul class="suggest" id="suggest" hidden></ul>
+      </div>
+      <button class="search-btn" aria-label="Search"></button>
+    </form>
+    <div class="tb-right">
+      <button class="icon-btn mobile-search" id="mobileSearch" aria-label="Search"></button>
+      <a class="create-btn" href="#/downloads" id="createBtn"><span class="ico-plus"></span><span class="lbl">Add video</span></a>
+      <a class="icon-btn dl-btn" href="#/downloads" id="dlBtn" aria-label="Downloads"><span class="badge" id="dlBadge" hidden></span></a>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme"></button>
+      <div id="account"></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar"></nav>
+    <div class="scrim" id="scrim"></div>
+    <main id="app" tabindex="-1"></main>
+  </div>
+
+  <div class="toast-wrap" id="toasts"></div>
+  <div class="modal-root" id="modal"></div>
+
+  <script src="/static/app.js"></script>
+  <script src="/static/disc3d.js"></script>
+  <script src="/static/music.js"></script>
+</body>
+</html>

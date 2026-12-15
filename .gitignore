@@ -1,0 +1,28 @@
+# Created by the server at runtime: your library, account and sessions.
+# Never commit these: data/hometube.db holds your password hash.
+/data/
+/videos/
+/thumbs/
+/audio/
+*.db
+*.db-wal
+*.db-shm
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local overrides, secrets and editor files
+.env
+.env.*
+*.local
+cookies.txt
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# deploy.sh backups (if pointed inside the repo)
+hometube-deploy-backups/
